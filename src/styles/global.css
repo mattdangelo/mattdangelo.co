@@ -39,6 +39,13 @@ div#__next > div {
   background: #ff8037;
 }
 
+/* The sumfetch ASCII art doesn't fit beside the info on phones, so drop it there */
+@media (max-width: 767px) {
+  .sumfetch-art {
+    display: none;
+  }
+}
+
 /* Nerd Font icons have varying widths; give each a fixed cell so text after them lines up */
 .icon {
   display: inline-block;

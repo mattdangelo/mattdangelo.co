@@ -106,8 +106,11 @@ Opening GitHub README...\n
   ${readme}`;
 };
 
+// Width (in characters) of the ASCII art column in sumfetch, including padding.
+const SUMFETCH_ART_WIDTH = 34;
+
 export const sumfetch = (args?: string[]): string => {
-  return `
+  const output = `
        o8%8888,                   <span class="icon"></span> sumfetch        
      o88%8888888.                 -----------
     8'-    -:8888b                <span class="icon"></span> ABOUT
@@ -125,6 +128,16 @@ d88%            %%%8--'-.         <span class="icon"></span> LATELY
 /88:.__ ,       _%-' --- -        <span class="icon">ﰌ</span> <u><a href="https://www.strava.com/athletes/${config.social.strava}" target="_blank">strava.com/athletes/${config.social.strava}</a></u>
    '''::===..-'   =  --.  '       <span class="icon"></span> <u><a href="https://pragprog.com/titles/aapsql/high-performance-postgresql-for-rails/" target="_blank">High Performance PostgreSQL for Rails</a></u>
 `;
+
+  // Wrap the ASCII art column so it can be hidden on narrow screens (see .sumfetch-art in global.css).
+  return output
+    .split('\n')
+    .map((line) =>
+      line
+        ? `<span class="sumfetch-art">${line.slice(0, SUMFETCH_ART_WIDTH)}</span>${line.slice(SUMFETCH_ART_WIDTH)}`
+        : line,
+    )
+    .join('\n');
 };
 
 export const banner = (args?: string[]): string => {
