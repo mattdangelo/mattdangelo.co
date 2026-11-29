@@ -60,3 +60,15 @@ div#__next > div {
   width: 2ch;
   text-align: center;
 }
+
+/* Custom clock (10:15) for sumfetch's LATELY heading; no font glyph has a horizontal + diagonal pair of hands */
+.clock-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
