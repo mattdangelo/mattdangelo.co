@@ -124,7 +124,7 @@ export const sumfetch = (args?: string[]): string => {
   88888| :::' 8888b               <span class="icon"></span> <u><a href="https://github.com/${config.social.github}" target="_blank">github.com/${config.social.github}</a></u>
   8888^^'       8888b             <span class="icon"></span> <u><a href="https://linkedin.com/in/${config.social.linkedin}" target="_blank">linkedin.com/in/${config.social.linkedin}</a></u>
  d888           ,%888b.           -----------
-d88%            %%%8--'-.         <span class="icon"><svg class="clock-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 12h5.5M12 12 8.4 9.2"/></svg></span> LATELY 
+d88%            %%%8--'-.         <span class="icon"></span> LATELY 
 /88:.__ ,       _%-' --- -        <span class="icon">ﰌ</span> <u><a href="https://www.strava.com/athletes/${config.social.strava}" target="_blank">strava.com/athletes/${config.social.strava}</a></u>
    '''::===..-'   =  --.  '       <span class="icon"></span> <u><a href="https://pragprog.com/titles/aapsql/high-performance-postgresql-for-rails/" target="_blank">High Performance PostgreSQL for Rails</a></u>
 `;
