@@ -30,10 +30,14 @@ const IndexPage: React.FC<IndexPageProps> = ({ inputRef }) => {
   }, [init]);
 
   React.useEffect(() => {
-    if (inputRef.current) {
-      inputRef.current.scrollIntoView();
-      inputRef.current.focus({ preventScroll: true });
+    // Scroll only the terminal, not the page. scrollIntoView() would also scroll
+    // every ancestor, which on mobile (with the keyboard open) shoves the whole
+    // page up and leaves the prompt at the top with output hidden above it.
+    const container = containerRef.current;
+    if (container) {
+      container.scrollTop = container.scrollHeight;
     }
+    inputRef.current?.focus({ preventScroll: true });
   }, [history]);
 
   return (

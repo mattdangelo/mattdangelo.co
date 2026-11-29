@@ -39,10 +39,18 @@ div#__next > div {
   background: #ff8037;
 }
 
-/* The sumfetch ASCII art doesn't fit beside the info on phones, so drop it there */
+/* The sumfetch ASCII art doesn't fit beside the info on phones, so stack it above instead */
+.sumfetch-stacked {
+  display: none;
+}
+
 @media (max-width: 767px) {
-  .sumfetch-art {
+  .sumfetch-wide {
     display: none;
+  }
+
+  .sumfetch-stacked {
+    display: inline;
   }
 }
 

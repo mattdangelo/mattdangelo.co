@@ -124,20 +124,19 @@ export const sumfetch = (args?: string[]): string => {
   88888| :::' 8888b               <span class="icon"></span> <u><a href="https://github.com/${config.social.github}" target="_blank">github.com/${config.social.github}</a></u>
   8888^^'       8888b             <span class="icon"></span> <u><a href="https://linkedin.com/in/${config.social.linkedin}" target="_blank">linkedin.com/in/${config.social.linkedin}</a></u>
  d888           ,%888b.           -----------
-d88%            %%%8--'-.         <span class="icon"></span> LATELY 
+d88%            %%%8--'-.         <span class="icon"></span> LATELY 
 /88:.__ ,       _%-' --- -        <span class="icon">ﰌ</span> <u><a href="https://www.strava.com/athletes/${config.social.strava}" target="_blank">strava.com/athletes/${config.social.strava}</a></u>
    '''::===..-'   =  --.  '       <span class="icon"></span> <u><a href="https://pragprog.com/titles/aapsql/high-performance-postgresql-for-rails/" target="_blank">High Performance PostgreSQL for Rails</a></u>
 `;
 
-  // Wrap the ASCII art column so it can be hidden on narrow screens (see .sumfetch-art in global.css).
-  return output
-    .split('\n')
-    .map((line) =>
-      line
-        ? `<span class="sumfetch-art">${line.slice(0, SUMFETCH_ART_WIDTH)}</span>${line.slice(SUMFETCH_ART_WIDTH)}`
-        : line,
-    )
-    .join('\n');
+  // Art and info side by side don't fit on a phone, so also build a stacked
+  // version (art above info). CSS shows one or the other (see global.css).
+  const lines = output.split('\n').filter((line) => line);
+  const art = lines.map((line) => line.slice(0, SUMFETCH_ART_WIDTH).trimEnd());
+  const info = lines.map((line) => line.slice(SUMFETCH_ART_WIDTH));
+  const stacked = `\n${art.join('\n')}\n\n${info.join('\n')}\n`;
+
+  return `<span class="sumfetch-wide">${output}</span><span class="sumfetch-stacked">${stacked}</span>`;
 };
 
 export const banner = (args?: string[]): string => {
