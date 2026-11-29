@@ -1,6 +1,7 @@
 import React from 'react';
 import '../styles/global.css';
 import Head from 'next/head';
+import { animateFavicon } from '../utils/animatedFavicon';
 
 const App = ({ Component, pageProps }) => {
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -27,6 +28,8 @@ const App = ({ Component, pageProps }) => {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
+
+  React.useEffect(() => animateFavicon(), []);
 
   return (
     <>
