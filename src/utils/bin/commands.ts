@@ -85,12 +85,6 @@ usr
 var`;
 };
 
-export const cd = async (args: string[]): Promise<string> => {
-  return `
-Unfortunately, disk space costs money.
-if you want to help, you can type 'donate'.`;
-};
-
 export const date = async (args: string[]): Promise<string> => {
   return new Date().toString();
 };

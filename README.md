@@ -20,7 +20,6 @@ The site includes the following terminal commands:
 - `readme` - Display GitHub README
 - `quote` - Random quote from an API
 - `ls` - List directories
-- `cd` - Navigate (joke command)
 - `date` - Display current date/time
 - `whoami` - Display current user
 - `email` - Open email client
