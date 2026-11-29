@@ -5,7 +5,8 @@
   "ascii": "liveterm",
   "social": {
     "github": "mattdangelo",
-    "linkedin": "md6"
+    "linkedin": "md6",
+    "strava": "mattdangelo"
   },
   "email": "matthew.dangelo6@gmail.com",
   "ps1_hostname": "mattdangelo.co",
@@ -13,7 +14,6 @@
   "repo": "https://github.com/mattdangelo",
   "resume_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Resume.pdf",
   "donate_urls": {
-    "paypal": "https://paypal.me/mattdangelo6",
     "bitcoin": "14KvY3Pg2GKyaxGzkHAh2gNtapZeKd4jM2"
   },
   "colors": {

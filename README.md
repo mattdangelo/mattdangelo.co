@@ -83,7 +83,7 @@ All customizable content is stored in `config.json`. Modify the following to per
 - `readmeUrl` - URL to your GitHub README
 - `resume_url` - URL to your resume PDF
 - `repo` - Link to your main GitHub profile
-- `donate_urls` - Links for donations (PayPal, Bitcoin)
+- `donate_urls` - Links for donations (Bitcoin)
 - `colors` - Customize light and dark theme colors
 
 ## Development
