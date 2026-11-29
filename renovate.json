@@ -21,6 +21,11 @@
       "matchPackageNames": ["react", "react-dom"],
       "groupName": "react core",
       "automerge": false
+    },
+    {
+      "description": "typescript-eslint (via eslint-config-next) does not support TypeScript 7 yet",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
     }
   ]
 }
