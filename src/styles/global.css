@@ -38,3 +38,10 @@ div#__next > div {
 ::-webkit-scrollbar-thumb:hover {
   background: #ff8037;
 }
+
+/* Nerd Font icons have varying widths; give each a fixed cell so text after them lines up */
+.icon {
+  display: inline-block;
+  width: 2ch;
+  text-align: center;
+}

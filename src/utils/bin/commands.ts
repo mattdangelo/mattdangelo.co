@@ -37,9 +37,6 @@ More about me:
 // Donate
 export const donate = async (args: string[]): Promise<string> => {
   return `
-Thank you for your interest. Here are the ways you can support me!
-
-  <u><a href="${config.donate_urls.paypal}" target="_blank">${config.donate_urls.paypal}</a></u>
   ${config.donate_urls.bitcoin}
 `;
 };
@@ -117,22 +114,22 @@ Opening GitHub README...\n
 
 export const sumfetch = (args?: string[]): string => {
   return `
-       o8%8888,                    sumfetch        
+       o8%8888,                   <span class="icon"></span> sumfetch        
      o88%8888888.                 -----------
-    8'-    -:8888b                 ABOUT
-   8'         8888                 ${config.name}
-  d8.-=. ,==-.:888b                Adelaide  Melbourne
-  >8 '~\' :'~' d8888                B.E. (Honours) (Software)
-  88         ,88888                <u><a href="${config.repo}" target="_blank">Github</a></u>
+    8'-    -:8888b                <span class="icon"></span> ABOUT
+   8'         8888                <span class="icon"></span> ${config.name}
+  d8.-=. ,==-.:888b               <span class="icon"></span> Adelaide  Melbourne
+  >8 '~\' :'~' d8888               <span class="icon"></span> B.E. (Honours) (Software)
+  88         ,88888               <span class="icon"></span> Sr. Backend Engineer
   88b. '-~  ':88888               -----------
-  888b ~==~ .:88888                CONTACT 
-  88888o--:':::8888                <u><a href="mailto:${config.email}" target="_blank">${config.email}</a></u>
-  88888| :::' 8888b                <u><a href="https://github.com/${config.social.github}" target="_blank">github.com/${config.social.github}</a></u>
-  8888^^'       8888b              <u><a href="https://linkedin.com/in/${config.social.linkedin}" target="_blank">linkedin.com/in/${config.social.linkedin}</a></u>
+  888b ~==~ .:88888               <span class="icon"></span> CONTACT 
+  88888o--:':::8888               <span class="icon"></span> <u><a href="mailto:${config.email}" target="_blank">${config.email}</a></u>
+  88888| :::' 8888b               <span class="icon"></span> <u><a href="https://github.com/${config.social.github}" target="_blank">github.com/${config.social.github}</a></u>
+  8888^^'       8888b             <span class="icon"></span> <u><a href="https://linkedin.com/in/${config.social.linkedin}" target="_blank">linkedin.com/in/${config.social.linkedin}</a></u>
  d888           ,%888b.           -----------
-d88%            %%%8--'-.          DONATE 
-/88:.__ ,       _%-' --- -         <u><a href="${config.donate_urls.paypal}" target="_blank">${config.donate_urls.paypal}</a></u>
-   '''::===..-'   =  --.  '        <u>${config.donate_urls.bitcoin}</u>
+d88%            %%%8--'-.         <span class="icon"></span> LATELY 
+/88:.__ ,       _%-' --- -        <span class="icon">ﰌ</span> <u><a href="https://www.strava.com/athletes/${config.social.strava}" target="_blank">strava.com/athletes/${config.social.strava}</a></u>
+   '''::===..-'   =  --.  '       <span class="icon"></span> <u><a href="https://pragprog.com/titles/aapsql/high-performance-postgresql-for-rails/" target="_blank">High Performance PostgreSQL for Rails</a></u>
 `;
 };
 
