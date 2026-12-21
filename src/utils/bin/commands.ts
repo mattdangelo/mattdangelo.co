@@ -1,5 +1,7 @@
 import { getQuote } from '../api';
 import { getReadme } from '../api';
+import { pickImage } from '../pickImage';
+import { sortByHue } from '../sortByHue';
 
 import * as bin from './index';
 import config from '../../../config.json';
@@ -21,6 +23,8 @@ Welcome! Here are all the available commands:
 [tab]: trigger completion.
 [ctrl+l]/clear: clear terminal.\n
 Type 'sumfetch' to display summary.
+
+<span class="text-light-green dark:text-dark-green">New! Try 'imgseg' to extract colours from an image</span>
 `;
 };
 
@@ -104,6 +108,49 @@ export const readme = async (args: string[]): Promise<string> => {
   return `
 Opening GitHub README...\n
   ${readme}`;
+};
+
+// Extract a colour palette from an image on the user's device. The image is
+// processed in the browser and never uploaded.
+export const imgseg = async (args: string[]): Promise<string> => {
+  const verbose = args.includes('-v');
+  const [count = '5', ...extra] = args.filter((arg) => arg && arg !== '-v');
+  const colors = Number(count);
+  if (extra.length || !Number.isInteger(colors) || colors < 2 || colors > 10) {
+    return `
+Usage: imgseg [-v] [colours]
+Pick an image to extract its main colours (2-10, default 5).
+-v: also show each colour's hex code and how much of the image it covers.`;
+  }
+
+  // Open the picker before loading anything, while the key press still counts
+  // as a user action.
+  const file = await pickImage();
+  if (!file) {
+    return `
+imgseg: no image selected.`;
+  }
+
+  try {
+    // Loaded on demand: the WebAssembly module is about 250 KB.
+    const { fromImage } = await import('@mattdangelo/palettegen');
+    const palette = await fromImage(file, { colors });
+    const swatches = sortByHue(palette.colors).map(
+      ({ r, g, b, hex, share }) => {
+        const isLight = (r * 299 + g * 587 + b * 114) / 1000 > 128;
+        const text = isLight ? '#000' : '#fff';
+        const label = verbose
+          ? `${hex}\n${(share * 100).toFixed(1)}%`
+          : '&nbsp;'.repeat(hex.length);
+        return `<span style="display:inline-block;text-align:center;padding:1em;background-color:${hex};color:${text}">${label}</span>`;
+      },
+    );
+    return `\n${swatches.join('')}\n`;
+  } catch (error) {
+    console.error(error);
+    return `
+imgseg: couldn't read that image. It may be corrupt, too large or in a format your browser doesn't support.`;
+  }
 };
 
 // Width (in characters) of the ASCII art column in sumfetch, including padding.

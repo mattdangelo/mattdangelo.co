@@ -19,6 +19,7 @@ The site includes the following terminal commands:
 - `sumfetch` - ASCII art summary with contact info and resume
 - `readme` - Display GitHub README
 - `quote` - Random quote from an API
+- `imgseg [-v] [colours]` - Extract a colour palette from an image on your device (never uploaded); `-v` also shows each colour's hex code and how much of the image it covers
 - `ls` - List directories
 - `date` - Display current date/time
 - `whoami` - Display current user
@@ -37,6 +38,7 @@ The site includes the following terminal commands:
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) 4.3.1
 - **Icons**: [React Icons](https://react-icons.github.io/react-icons/)
 - **HTTP Client**: [Axios](https://axios-http.com/) 1.12.0
+- **Colour extraction**: [palettegen](https://github.com/mattdangelo/palettegen)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Linting**: [ESLint](https://eslint.org/)
 - **Code Formatting**: [Prettier](https://prettier.io/)
@@ -113,6 +115,8 @@ src/
 │   ├── shell.ts        # Shell parsing utilities
 │   ├── commandExists.ts # Command validation
 │   ├── tabCompletion.ts # Tab completion logic
+│   ├── pickImage.ts    # Image file picker (imgseg)
+│   ├── sortByHue.ts    # Groups similar colours (imgseg)
 │   └── bin/
 │       ├── index.ts    # Command exports
 │       └── commands.ts # Command implementations

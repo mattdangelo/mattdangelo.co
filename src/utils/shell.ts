@@ -3,8 +3,8 @@ import * as bin from './bin';
 
 const spinnerFrames = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
 
-// Commands that fetch from a remote API and may take a moment to respond.
-const asyncCommands = ['quote', 'readme'];
+// Commands that wait on a remote API or the user and may take a moment to respond.
+const asyncCommands = ['imgseg', 'quote', 'readme'];
 
 export const shell = async (
   command: string,
