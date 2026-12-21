@@ -484,6 +484,11 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
+"@mattdangelo/palettegen@^0.2.1":
+  version "0.2.1"
+  resolved "https://registry.npmjs.org/@mattdangelo/palettegen/-/palettegen-0.2.1.tgz"
+  integrity sha512-10lQitNYn0s7FE/fOKIyC//mXvBV6iHoypz66QI5s6uVt+T2j5GexAVng6h2FMnXmU3m+ugC8xCA2pPaachzTA==
+
 "@napi-rs/wasm-runtime@^1.2.2":
   version "1.3.0"
   resolved "https://registry.yarnpkg.com/@napi-rs/wasm-runtime/-/wasm-runtime-1.3.0.tgz#c70274bc7b11008327ddf8b12fd4067ddda626c9"
