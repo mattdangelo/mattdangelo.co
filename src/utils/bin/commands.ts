@@ -137,10 +137,8 @@ imgseg: no image selected.`;
     const palette = await fromImage(file, { colors });
     const swatches = sortByHue(palette.colors).map(
       ({ r, g, b, hex, share }) => {
-        // Black text on light colours, white on dark ones.
         const isLight = (r * 299 + g * 587 + b * 114) / 1000 > 128;
         const text = isLight ? '#000' : '#fff';
-        // Without -v, pad the block to the width of a hex code.
         const label = verbose
           ? `${hex}\n${(share * 100).toFixed(1)}%`
           : '&nbsp;'.repeat(hex.length);
