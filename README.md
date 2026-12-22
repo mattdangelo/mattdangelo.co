@@ -2,6 +2,10 @@
 
 A personal portfolio website with a terminal-like interface. Built with Next.js, React, and Tailwind CSS.
 
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
+[![GitHub issues open](https://img.shields.io/github/issues/mattdangelo/mattdangelo.co.svg?maxAge=2592000)](https://github.com/mattdangelo/mattdangelo.co/issues)
+![GitHub commit activity](https://img.shields.io/github/commit-activity/w/mattdangelo/mattdangelo.co)
+
 ## Features
 
 - 🖥️ **Terminal-style interface** - Interactive command-line experience in your browser
