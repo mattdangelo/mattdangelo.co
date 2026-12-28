@@ -120,6 +120,7 @@ src/
 │   ├── commandExists.ts # Command validation
 │   ├── tabCompletion.ts # Tab completion logic
 │   ├── pickImage.ts    # Image file picker (imgseg)
+│   ├── shrinkImage.ts  # Shrinks large images before reading pixels (imgseg)
 │   ├── sortByHue.ts    # Groups similar colours (imgseg)
 │   └── bin/
 │       ├── index.ts    # Command exports

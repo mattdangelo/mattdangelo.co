@@ -1,6 +1,7 @@
 import { getQuote } from '../api';
 import { getReadme } from '../api';
 import { pickImage } from '../pickImage';
+import { shrinkImage } from '../shrinkImage';
 import { sortByHue } from '../sortByHue';
 
 import * as bin from './index';
@@ -131,10 +132,22 @@ Pick an image to extract its main colours (2-10, default 5).
 imgseg: no image selected.`;
   }
 
+  let bitmap: ImageBitmap | undefined;
   try {
     // Loaded on demand: the WebAssembly module is about 250 KB.
-    const { fromImage } = await import('@mattdangelo/palettegen');
-    const palette = await fromImage(file, { colors });
+    const { fromImage, DEFAULT_MAX_BYTES, DEFAULT_MAX_PIXELS } =
+      await import('@mattdangelo/palettegen');
+    // Same limits fromImage applies to a File, checked here because it is
+    // handed an already decoded (and shrunk) bitmap instead.
+    if (file.size > DEFAULT_MAX_BYTES) {
+      throw new Error(`image file is too large (${file.size} bytes)`);
+    }
+    bitmap = await createImageBitmap(file);
+    if (bitmap.width * bitmap.height > DEFAULT_MAX_PIXELS) {
+      throw new Error(`image is too large (${bitmap.width}x${bitmap.height})`);
+    }
+    bitmap = await shrinkImage(bitmap);
+    const palette = await fromImage(bitmap, { colors });
     const swatches = sortByHue(palette.colors).map(
       ({ r, g, b, hex, share }) => {
         const isLight = (r * 299 + g * 587 + b * 114) / 1000 > 128;
@@ -150,6 +163,8 @@ imgseg: no image selected.`;
     console.error(error);
     return `
 imgseg: couldn't read that image. It may be corrupt, too large or in a format your browser doesn't support.`;
+  } finally {
+    bitmap?.close();
   }
 };
 
