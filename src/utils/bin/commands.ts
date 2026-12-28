@@ -1,6 +1,7 @@
 import { getQuote } from '../api';
 import { getReadme } from '../api';
 import { pickImage } from '../pickImage';
+import { shrinkImage } from '../shrinkImage';
 import { sortByHue } from '../sortByHue';
 
 import * as bin from './index';
@@ -113,14 +114,12 @@ Opening GitHub README...\n
 // Extract a colour palette from an image on the user's device. The image is
 // processed in the browser and never uploaded.
 export const imgseg = async (args: string[]): Promise<string> => {
-  const verbose = args.includes('-v');
-  const [count = '5', ...extra] = args.filter((arg) => arg && arg !== '-v');
+  const [count = '5', ...extra] = args.filter(Boolean);
   const colors = Number(count);
   if (extra.length || !Number.isInteger(colors) || colors < 2 || colors > 10) {
     return `
-Usage: imgseg [-v] [colours]
-Pick an image to extract its main colours (2-10, default 5).
--v: also show each colour's hex code and how much of the image it covers.`;
+Usage: imgseg [colours]
+Pick an image to extract its main colours (2-10, default 5).`;
   }
 
   // Open the picker before loading anything, while the key press still counts
@@ -131,25 +130,34 @@ Pick an image to extract its main colours (2-10, default 5).
 imgseg: no image selected.`;
   }
 
+  let bitmap: ImageBitmap | undefined;
   try {
     // Loaded on demand: the WebAssembly module is about 250 KB.
-    const { fromImage } = await import('@mattdangelo/palettegen');
-    const palette = await fromImage(file, { colors });
+    const { fromImage, DEFAULT_MAX_BYTES, DEFAULT_MAX_PIXELS } =
+      await import('@mattdangelo/palettegen');
+    // Same limits fromImage applies to a File, checked here because it is
+    // handed an already decoded (and shrunk) bitmap instead.
+    if (file.size > DEFAULT_MAX_BYTES) {
+      throw new Error(`image file is too large (${file.size} bytes)`);
+    }
+    bitmap = await createImageBitmap(file);
+    if (bitmap.width * bitmap.height > DEFAULT_MAX_PIXELS) {
+      throw new Error(`image is too large (${bitmap.width}x${bitmap.height})`);
+    }
+    bitmap = await shrinkImage(bitmap);
+    const palette = await fromImage(bitmap, { colors });
+    // Each swatch is as wide as a hex code (#rrggbb).
     const swatches = sortByHue(palette.colors).map(
-      ({ r, g, b, hex, share }) => {
-        const isLight = (r * 299 + g * 587 + b * 114) / 1000 > 128;
-        const text = isLight ? '#000' : '#fff';
-        const label = verbose
-          ? `${hex}\n${(share * 100).toFixed(1)}%`
-          : '&nbsp;'.repeat(hex.length);
-        return `<span style="display:inline-block;text-align:center;padding:1em;background-color:${hex};color:${text}">${label}</span>`;
-      },
+      ({ hex }) =>
+        `<span style="display:inline-block;padding:1em;background-color:${hex}">${'&nbsp;'.repeat(7)}</span>`,
     );
     return `\n${swatches.join('')}\n`;
   } catch (error) {
     console.error(error);
     return `
 imgseg: couldn't read that image. It may be corrupt, too large or in a format your browser doesn't support.`;
+  } finally {
+    bitmap?.close();
   }
 };
 
