@@ -6,6 +6,12 @@ import { useHistory } from '../components/history/hook';
 import { History } from '../components/history/History';
 import { banner } from '../utils/bin/commands';
 
+// Rendered on the server so the banner is in the initial HTML instead of
+// appearing only after the JS bundle loads and hydrates.
+const initialHistory = [
+  { id: 0, date: new Date(0), command: '', output: banner() },
+];
+
 interface IndexPageProps {
   inputRef: React.RefObject<HTMLInputElement>;
 }
@@ -21,13 +27,7 @@ const IndexPage: React.FC<IndexPageProps> = ({ inputRef }) => {
     updateHistory,
     clearHistory,
     setLastCommandIndex,
-  } = useHistory([]);
-
-  const init = React.useCallback(() => setHistory(banner()), []);
-
-  React.useEffect(() => {
-    init();
-  }, [init]);
+  } = useHistory(initialHistory);
 
   React.useEffect(() => {
     // Scroll only the terminal, not the page. scrollIntoView() would also scroll
