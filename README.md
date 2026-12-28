@@ -23,7 +23,7 @@ The site includes the following terminal commands:
 - `sumfetch` - ASCII art summary with contact info and resume
 - `readme` - Display GitHub README
 - `quote` - Random quote from an API
-- `imgseg [-v] [colours]` - Extract a colour palette from an image on your device (never uploaded); `-v` also shows each colour's hex code and how much of the image it covers
+- `imgseg [colours]` - Extract a colour palette from an image on your device (never uploaded)
 - `ls` - List directories
 - `date` - Display current date/time
 - `whoami` - Display current user
