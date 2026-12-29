@@ -4,7 +4,7 @@ import config from '../../config.json';
 import { Input } from '../components/input';
 import { useHistory } from '../components/history/hook';
 import { History } from '../components/history/History';
-import { banner } from '../utils/bin/commands';
+import { banner } from '../utils/banner';
 
 // Rendered on the server so the banner is in the initial HTML instead of
 // appearing only after the JS bundle loads and hydrates.
