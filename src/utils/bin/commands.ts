@@ -25,7 +25,7 @@ Welcome! Here are all the available commands:
 [ctrl+l]/clear: clear terminal.\n
 Type 'sumfetch' to display summary.
 
-<span class="text-light-green dark:text-dark-green">New! Try 'imgseg' to extract colours from an image</span>
+<span class="text-light-green dark:text-dark-green">New! Try 'radio' to tune across every possible tune</span>
 `;
 };
 
@@ -65,6 +65,16 @@ export const linkedin = async (args: string[]): Promise<string> => {
 
   return `
 Opening LinkedIn...`;
+};
+
+// Radio of Babel. The link is printed too, in case the browser blocks the new tab.
+export const radio = async (args: string[]): Promise<string> => {
+  const url = 'https://radio.mattdangelo.co';
+  window.open(url);
+
+  return `
+Opening Radio of Babel...
+<u><a href="${url}" target="_blank">radio.mattdangelo.co</a></u>`;
 };
 
 export const echo = async (args: string[]): Promise<string> => {
