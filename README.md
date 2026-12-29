@@ -54,7 +54,7 @@ The site includes the following terminal commands:
 ### Prerequisites
 
 - Node.js 24.x or higher
-- npm or yarn package manager
+- npm
 
 ### Installation
 
