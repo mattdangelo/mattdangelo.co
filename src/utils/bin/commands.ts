@@ -203,14 +203,3 @@ d88%            %%%8--'-.         <span class="icon"></span> LATELY
 
   return `<span class="sumfetch-wide">${output}</span><span class="sumfetch-stacked">${stacked}</span>`;
 };
-
-export const banner = (args?: string[]): string => {
-  return (
-    sumfetch() +
-    `
-
-  Type 'help' to see the list of available commands.
-  
-`
-  );
-};
