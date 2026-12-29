@@ -3,6 +3,9 @@
 /.pnp
 .pnp.js
 
+# npm is the package manager; only package-lock.json is committed
+/yarn.lock
+
 # testing
 /coverage
 
